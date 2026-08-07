@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo de Zapatillas</title>
+<title>Isaleva — Catálogo de Zapatillas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -63,13 +63,13 @@ a{ color:inherit; }
   display:flex; align-items:center; gap:24px; justify-content:space-between;
 }
 .brandmark{
-  display:flex; align-items:center; gap:10px;
+  display:flex; align-items:center; gap:12px;
   font-family:'Archivo Black', sans-serif;
-  font-size:18px; letter-spacing:-.01em;
+  font-size:clamp(20px, 4.2vw, 26px); letter-spacing:-.01em;
   white-space:nowrap;
 }
 .brandmark .dot{
-  width:10px; height:10px; border-radius:3px;
+  width:13px; height:13px; border-radius:4px;
   background:var(--blue);
   transform:rotate(45deg);
   flex-shrink:0;
@@ -163,7 +163,7 @@ input#buscador{
   padding:12px 14px 12px 38px;
   border-radius:100px;
   font-family:'Space Grotesk', sans-serif;
-  font-size:14px;
+  font-size:16px;
   outline:none;
   transition:border-color .2s var(--ease), background .2s var(--ease);
 }
@@ -177,7 +177,7 @@ select.control-filtro{
   padding:12px 34px 12px 16px;
   border-radius:100px;
   font-family:'Space Grotesk', sans-serif;
-  font-size:14px;
+  font-size:16px;
   outline:none;
   cursor:pointer;
   appearance:none;
@@ -334,7 +334,7 @@ footer{
   font-size:13px;
   display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
 }
-footer .brandmark{ font-size:15px; }
+footer .brandmark{ font-size:19px; }
 
 /* ---------- lightbox ---------- */
 #lightbox{
@@ -402,13 +402,52 @@ footer .brandmark{ font-size:15px; }
   .lb-caption{ bottom:-58px; }
 }
 
-@media (max-width: 640px){
+@media (hover: none){
+  .zoom-btn{ opacity:1; transform:none; background: rgba(18,20,28,0.55); }
+}
+
+@media (max-width: 900px){
   .topnav{ display:none; }
+}
+
+@media (max-width: 640px){
   .wrap, .topbar-inner{ padding-left:18px; padding-right:18px; }
-  .hero{ padding:52px 0 36px; }
-  .filtros{ top:57px; }
-  .tarjeta{ flex-basis:70vw; }
+  .topbar-inner{ padding-top:14px; padding-bottom:14px; gap:14px; }
+  .hero{ padding:44px 0 32px; }
+  .hero::before{ height:380px; }
+  .hero p.lead{ font-size:15px; margin-top:18px; }
+  .hero-stats{ gap:24px; margin-top:30px; }
+  .filtros{ top:53px; padding:14px 0; }
+  .filtros-inner{ gap:10px; }
+  .campo-buscar{ flex-basis:100%; min-width:0; }
+  select.control-filtro{ flex:1 1 140px; }
+  .marca-seccion{ padding:40px 0 4px; }
+  .marca-head{ margin-bottom:16px; }
+  .tarjeta{ flex-basis:68vw; }
+  .grid-productos{ grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:18px 14px; }
   footer{ flex-direction:column; align-items:flex-start; }
+}
+
+@media (max-width: 420px){
+  .brandmark{ font-size:19px; gap:9px; }
+  .brandmark .dot{ width:11px; height:11px; }
+  .topbar-count{ font-size:10.5px; padding:5px 10px; }
+  .hero h1{ font-size: clamp(34px, 12vw, 56px); }
+  .hero-stats{ gap:18px; }
+  .hero-stats div{ min-width:72px; }
+  .hero-stats b{ font-size:22px; }
+  .flecha{ width:38px; height:38px; }
+  .flecha svg{ width:15px; height:15px; }
+  .marca-titulos h2{ font-size:24px; }
+  .tarjeta{ flex-basis:76vw; }
+  .tarjeta-info h3{ font-size:14px; }
+  .lb-caption{ flex-direction:column; align-items:flex-start; gap:4px; }
+}
+
+@media (max-width: 340px){
+  .hero h1{ font-size:30px; }
+  .hero-stats{ flex-wrap:wrap; }
+  .grid-productos{ grid-template-columns: repeat(auto-fill, minmax(135px,1fr)); }
 }
 </style>
 </head>
@@ -416,7 +455,7 @@ footer .brandmark{ font-size:15px; }
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brandmark"><span class="dot"></span>CATÁLOGO<span style="color:var(--blue)">.</span></div>
+    <div class="brandmark"><span class="dot"></span>ISALEVA<span style="color:var(--blue)">.</span></div>
     <ul class="topnav">
       <li><a href="#samba">Samba</a></li>
       <li><a href="#new-balance">New&nbsp;Balance</a></li>
@@ -429,7 +468,7 @@ footer .brandmark{ font-size:15px; }
 
 <section class="hero">
   <div class="wrap hero-inner">
-    <span class="eyebrow">Talles 34 — 43 · Stock actualizado</span>
+    <span class="eyebrow">Isaleva · Talles 34 — 43 · Stock actualizado</span>
     <h1>Zapatillas<br>para cada<span> paso.</span></h1>
     <p class="lead">Encontrá tu modelo entre Adidas Samba, New Balance 530, Vans y Puma Suede XL. Buscá por color, filtrá por talle y mirá cada par en detalle con zoom.</p>
     <div class="hero-stats">
@@ -485,7 +524,7 @@ footer .brandmark{ font-size:15px; }
 </main>
 
 <footer class="wrap">
-  <div class="brandmark"><span class="dot"></span>CATÁLOGO<span style="color:var(--blue)">.</span></div>
+  <div class="brandmark"><span class="dot"></span>ISALEVA<span style="color:var(--blue)">.</span></div>
   <span>Hecho para mirar de cerca cada modelo — tocá cualquier foto para ampliarla.</span>
 </footer>
 
